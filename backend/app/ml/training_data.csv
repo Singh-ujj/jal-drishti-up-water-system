@@ -1,0 +1,76 @@
+district,lat,lon,extraction_pct,crop_intensity_score,geology_stress_score,rainfall_stress_score,flood_prone,drought_prone,zone,label,status_str,data_confidence
+Ghaziabad,28.6692,77.4538,128,95,30,60,0,0,western_belt,3,Over-Exploited,verified
+Gautam Buddha Nagar,28.5355,77.391,116,55,30,60,0,0,western_belt,3,Over-Exploited,verified
+Hapur,28.73,77.78,112,95,30,60,0,0,western_belt,3,Over-Exploited,verified
+Meerut,28.9845,77.7064,98,95,30,60,0,0,western_belt,2,Critical,estimated
+Muzaffarnagar,29.4727,77.7085,102,95,30,60,0,0,western_belt,2,Critical,estimated
+Shamli,29.45,77.31,119,95,30,60,0,0,western_belt,3,Over-Exploited,verified
+Baghpat,28.945,77.2183,105,95,30,60,0,0,western_belt,2,Critical,estimated
+Saharanpur,29.968,77.546,78,95,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Bijnor,29.373,78.135,81,95,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Amroha,28.9044,78.4685,108,95,25,45,0,0,gangetic_plain,3,Over-Exploited,verified
+Moradabad,28.8389,78.7768,84,55,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Sambhal,28.5833,78.5667,110,55,25,45,0,0,gangetic_plain,3,Over-Exploited,verified
+Rampur,28.8152,79.025,62,55,25,45,0,0,gangetic_plain,0,Safe,estimated
+Bareilly,28.367,79.4304,58,55,25,45,0,0,gangetic_plain,0,Safe,estimated
+Pilibhit,28.6324,79.8035,55,80,20,20,1,0,terai,0,Safe,estimated
+Shahjahanpur,27.8829,79.912,60,55,25,45,1,0,gangetic_plain,0,Safe,estimated
+Badaun,28.0339,79.1192,76,55,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Aligarh,27.8974,78.088,121,55,30,60,0,0,western_belt,3,Over-Exploited,estimated
+Hathras,27.595,78.051,124,55,30,60,0,0,western_belt,3,Over-Exploited,verified
+Kasganj,27.81,78.65,95,55,25,45,0,0,gangetic_plain,2,Critical,verified
+Etah,27.5587,78.663,93,55,25,45,0,0,gangetic_plain,2,Critical,verified
+Agra,27.1767,78.0081,117,58,30,60,0,0,western_belt,3,Over-Exploited,verified
+Firozabad,27.1592,78.3957,114,55,30,60,0,0,western_belt,3,Over-Exploited,verified
+Mainpuri,27.2333,79.0167,80,55,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Mathura,27.4924,77.6737,99,50,30,60,0,0,western_belt,2,Critical,estimated
+Lucknow,26.8467,80.9462,82,75,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Unnao,26.5465,80.4878,79,55,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Hardoi,27.399,80.131,64,55,25,45,0,0,gangetic_plain,0,Safe,estimated
+Sitapur,27.568,80.682,61,75,25,45,1,0,gangetic_plain,0,Safe,estimated
+Raebareli,26.23,81.23,59,55,25,45,0,0,gangetic_plain,0,Safe,estimated
+Kanpur Nagar,26.4499,80.3319,94,55,25,45,0,0,gangetic_plain,2,Critical,estimated
+Kanpur Dehat,26.54,79.99,77,55,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Auraiya,26.465,79.513,75,55,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Etawah,26.7855,79.0154,73,50,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Farrukhabad,27.39,79.58,63,58,25,45,0,0,gangetic_plain,0,Safe,estimated
+Kannauj,27.0537,79.9153,74,60,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Jhansi,25.4484,78.5685,71,32,80,70,0,1,bundelkhand,1,Semi-Critical,verified
+Lalitpur,24.688,78.412,88,30,80,70,0,1,bundelkhand,2,Critical,verified
+Jalaun,26.145,79.346,90,48,80,70,0,1,bundelkhand,2,Critical,verified
+Banda,25.4762,80.336,69,32,80,70,0,1,bundelkhand,1,Semi-Critical,verified
+Chitrakoot,25.2,80.85,67,30,80,70,0,1,bundelkhand,1,Semi-Critical,verified
+Mahoba,25.292,79.873,86,32,80,70,0,1,bundelkhand,2,Critical,verified
+Hamirpur,25.955,80.15,72,48,80,70,0,1,bundelkhand,1,Semi-Critical,estimated
+Prayagraj,25.4358,81.8463,78,75,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Kaushambi,25.5333,81.3833,89,55,25,45,0,0,gangetic_plain,2,Critical,verified
+Fatehpur,25.93,80.81,91,55,25,45,0,1,gangetic_plain,2,Critical,verified
+Pratapgarh,25.897,81.942,87,55,25,45,0,0,gangetic_plain,2,Critical,verified
+Mirzapur,25.145,82.569,92,50,80,70,0,1,bundelkhand,2,Critical,verified
+Sonbhadra,24.69,83.07,68,65,80,70,0,1,bundelkhand,1,Semi-Critical,estimated
+Bhadohi,25.396,82.569,75,75,25,45,0,0,gangetic_plain,1,Semi-Critical,estimated
+Varanasi,25.3176,82.9739,80,75,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Chandauli,25.26,83.27,62,80,25,45,1,0,gangetic_plain,0,Safe,estimated
+Ghazipur,25.58,83.58,90,75,25,45,1,0,gangetic_plain,2,Critical,verified
+Jaunpur,25.75,82.68,93,75,25,45,1,0,gangetic_plain,2,Critical,verified
+Azamgarh,26.068,83.183,65,75,25,45,1,0,gangetic_plain,0,Safe,estimated
+Mau,25.942,83.561,63,80,25,45,1,0,gangetic_plain,0,Safe,estimated
+Ballia,25.76,84.15,60,80,20,20,1,0,terai,0,Safe,estimated
+Deoria,26.5024,83.7791,58,90,20,20,1,0,terai,0,Safe,estimated
+Kushinagar,26.74,83.89,55,92,20,20,1,0,terai,0,Safe,estimated
+Gorakhpur,26.7606,83.3732,57,90,20,20,1,0,terai,0,Safe,estimated
+Maharajganj,27.144,83.56,52,90,20,20,1,0,terai,0,Safe,estimated
+Basti,26.815,82.766,56,75,20,20,1,0,terai,0,Safe,estimated
+Sant Kabir Nagar,26.77,83.03,54,80,20,20,1,0,terai,0,Safe,estimated
+Siddharthnagar,27.28,83.11,51,80,20,20,1,0,terai,0,Safe,estimated
+Bahraich,27.5742,81.5944,53,90,20,20,1,0,terai,0,Safe,estimated
+Balrampur,27.43,82.18,48,90,20,20,1,0,terai,0,Safe,estimated
+Gonda,27.133,81.962,56,75,20,20,1,0,terai,0,Safe,estimated
+Shrawasti,27.5,82.05,49,80,20,20,1,0,terai,0,Safe,estimated
+Lakhimpur Kheri,27.947,80.782,50,92,20,20,1,0,terai,0,Safe,estimated
+Ayodhya,26.7922,82.1998,61,75,25,45,1,0,gangetic_plain,0,Safe,estimated
+Ambedkar Nagar,26.428,82.199,59,75,25,45,0,0,gangetic_plain,0,Safe,estimated
+Sultanpur,26.2647,82.0728,88,55,25,45,0,0,gangetic_plain,2,Critical,estimated
+Amethi,26.15,81.81,89,55,25,45,0,0,gangetic_plain,2,Critical,verified
+Barabanki,26.927,81.183,76,85,25,45,1,0,gangetic_plain,1,Semi-Critical,estimated
+Bulandshahr,28.404,77.85,97,88,30,60,0,0,western_belt,2,Critical,estimated

@@ -1,0 +1,105 @@
+{
+  "feature_columns": [
+    "extraction_pct",
+    "crop_intensity_score",
+    "geology_stress_score",
+    "rainfall_stress_score",
+    "flood_prone",
+    "drought_prone"
+  ],
+  "label_mapping": {
+    "0": "Safe",
+    "1": "Semi-Critical",
+    "2": "Critical",
+    "3": "Over-Exploited"
+  },
+  "cross_val_accuracy_mean": 0.933,
+  "cross_val_accuracy_std": 0.06,
+  "holdout_test_classification_report": {
+    "Safe": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "Semi-Critical": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "Critical": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "Over-Exploited": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "learned_feature_importances": {
+    "extraction_pct": 0.6096393618946563,
+    "rainfall_stress_score": 0.11929734667785928,
+    "geology_stress_score": 0.10747028012894487,
+    "crop_intensity_score": 0.0877781049584308,
+    "flood_prone": 0.06137300643690273,
+    "drought_prone": 0.0144418999032061
+  },
+  "training_rows": 75,
+  "verified_rows": 24,
+  "estimated_rows": 51,
+  "sample_weighting_scheme": {
+    "verified": 2.0,
+    "estimated": 1.0
+  },
+  "model_type": "RandomForestClassifier (scikit-learn)",
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 6,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced"
+  }
+}

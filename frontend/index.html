@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jal Drishti — UP Integrated Water Resource Assessment</title>
+<meta name="description" content="Integrated Assessment of Surface Water and Groundwater Resources for Uttar Pradesh using Remote Sensing, GIS, Hydrological Analysis, and AI-based risk prediction.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tiempos+Headline:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">जल</div>
+      <div class="brand-text">
+        <div class="brand-name">Jal Drishti</div>
+        <div class="brand-sub">UP Integrated Water Resource Assessment</div>
+      </div>
+    </div>
+    <div class="topbar-stats" id="topbar-stats">
+      <div class="tb-stat"><span class="tb-num" id="tb-districts">75</span><span class="tb-label">Districts</span></div>
+      <div class="tb-stat"><span class="tb-num tb-danger" id="tb-overexploited">—</span><span class="tb-label">Over-exploited</span></div>
+      <div class="tb-stat"><span class="tb-num" id="tb-verified">—</span><span class="tb-label">CGWB-verified</span></div>
+    </div>
+    <div class="topbar-status">
+      <span class="status-dot" id="api-dot"></span>
+      <span id="api-status-text">Connecting…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== LEFT PANEL: controls ===== -->
+    <aside class="panel-left">
+      <div class="panel-section">
+        <div class="panel-label">Risk layer</div>
+        <div class="layer-toggle-group">
+          <button class="layer-btn active" data-layer="groundwater">
+            <span class="layer-dot dot-groundwater"></span>Groundwater
+          </button>
+          <button class="layer-btn" data-layer="drought">
+            <span class="layer-dot dot-drought"></span>Drought
+          </button>
+          <button class="layer-btn" data-layer="flood">
+            <span class="layer-dot dot-flood"></span>Flood
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-label">Search taluk / district</div>
+        <input type="text" id="search-input" class="search-box" placeholder="e.g. Ghaziabad, Jhansi, Gorakhpur...">
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-label">Legend — Groundwater status</div>
+        <div class="legend-list">
+          <div class="legend-row"><span class="legend-swatch swatch-safe"></span>Safe</div>
+          <div class="legend-row"><span class="legend-swatch swatch-semi"></span>Semi-Critical</div>
+          <div class="legend-row"><span class="legend-swatch swatch-critical"></span>Critical</div>
+          <div class="legend-row"><span class="legend-swatch swatch-over"></span>Over-Exploited</div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-label">Zone filter</div>
+        <div class="zone-filter">
+          <label><input type="checkbox" class="zone-cb" value="gangetic_plain" checked> Gangetic Plain</label>
+          <label><input type="checkbox" class="zone-cb" value="western_belt" checked> Western Sugarcane Belt</label>
+          <label><input type="checkbox" class="zone-cb" value="bundelkhand" checked> Bundelkhand (hard rock)</label>
+          <label><input type="checkbox" class="zone-cb" value="terai" checked> Terai (flood belt)</label>
+        </div>
+      </div>
+
+      <div class="panel-section data-note">
+        <div class="panel-label">Data provenance</div>
+        <p>Districts marked <strong>verified</strong> are sourced from documented CGWB assessment reports. Districts marked <strong>estimated</strong> use consistent regional hydrogeological patterns pending full CGWB data integration. The AI model recalculates live on every query regardless of baseline confidence.</p>
+      </div>
+    </aside>
+
+    <!-- ===== MAP ===== -->
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div class="map-hint">Click any district marker to open its full assessment</div>
+    </main>
+
+  </div>
+
+  <!-- ===== DISTRICT ASSESSMENT POPUP (slide-in panel) ===== -->
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="assessment-panel" class="assessment-panel hidden">
+    <button id="close-panel" class="close-btn" aria-label="Close">&times;</button>
+
+    <div class="ap-header">
+      <div class="ap-zone-tag" id="ap-zone-tag">—</div>
+      <h2 id="ap-district-name">—</h2>
+      <div class="ap-division" id="ap-division">—</div>
+    </div>
+
+    <div class="ap-tabs">
+      <button class="ap-tab active" data-tab="overview">Overview</button>
+      <button class="ap-tab" data-tab="ai">AI Risk</button>
+      <button class="ap-tab" data-tab="crop">Crop Advisory</button>
+      <button class="ap-tab" data-tab="cure">Cure Plan</button>
+    </div>
+
+    <div class="ap-body">
+
+      <!-- TAB: Overview -->
+      <div class="ap-tabpanel active" id="tab-overview">
+        <div class="ap-metric-grid">
+          <div class="ap-metric"><div class="ap-metric-label">Groundwater status</div><div class="ap-metric-value" id="ov-status">—</div></div>
+          <div class="ap-metric"><div class="ap-metric-label">Extraction rate</div><div class="ap-metric-value" id="ov-extraction">—</div></div>
+          <div class="ap-metric"><div class="ap-metric-label">Dominant crop</div><div class="ap-metric-value" id="ov-crop">—</div></div>
+          <div class="ap-metric"><div class="ap-metric-label">Data confidence</div><div class="ap-metric-value" id="ov-confidence">—</div></div>
+        </div>
+        <div class="ap-flags" id="ov-flags"></div>
+        <div class="ap-divider"></div>
+        <div class="ap-subtitle">Run integrated water balance</div>
+        <p class="ap-help">Computes Surface Water Availability, Groundwater Availability, Total Demand, and Net Water Balance for this district using Section 9 methodology (live recalculated).</p>
+        <button class="ap-action-btn" id="run-balance-btn">Run full assessment</button>
+        <div id="balance-results" class="balance-results hidden"></div>
+      </div>
+
+      <!-- TAB: AI Risk -->
+      <div class="ap-tabpanel" id="tab-ai">
+        <div id="ai-loading" class="ai-loading hidden">
+          <div class="spinner"></div> Fetching live data &amp; running model…
+        </div>
+        <div id="ai-content"></div>
+        <button class="ap-action-btn" id="run-ai-btn">Run AI risk prediction</button>
+      </div>
+
+      <!-- TAB: Crop Advisory -->
+      <div class="ap-tabpanel" id="tab-crop">
+        <p class="ap-help">Crop rotation advisory requires an AI risk prediction first (provides the risk severity that drives the rotation calculation).</p>
+        <button class="ap-action-btn" id="run-crop-btn">Generate crop advisory</button>
+        <div id="crop-content"></div>
+      </div>
+
+      <!-- TAB: Cure Plan -->
+      <div class="ap-tabpanel" id="tab-cure">
+        <p class="ap-help">Specific remediation steps, generated from the AI model's top contributing risk factors for this district.</p>
+        <div id="cure-content"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/map.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

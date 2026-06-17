@@ -1,0 +1,9 @@
+[build]
+  publish = "frontend"
+  command = "echo 'Static site, no build needed'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"

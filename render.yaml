@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: up-water-resource-api
+    runtime: python
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt && python app/ml/train_model.py"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: FRONTEND_URL
+        value: "*"
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+    healthCheckPath: /health
+    plan: free
